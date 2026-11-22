@@ -1,5 +1,8 @@
 # System-Medizin (System Medicine) <!-- last-checked: 2026-07-27 -->
 
+> **NACHTRAGS-HINWEIS (Stand 2026-09-27):** Dieses Dokument enthält 2 Nachträge.
+> Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: PRÄZISIERT.
+
 [![DOI](https://doi.org/10.5281/zenodo.19429347.svg)](https://doi.org/10.5281/zenodo.19429347)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -33,6 +36,10 @@ System-Medizin models the human body as a network of **functional pathways** (bi
 
 - **Exclusion Logic:** If a functional pathway is demonstrated intact in a research scenario, genes essential for that pathway can be marked as lower-priority candidate causes under explicit assumptions.
 - **Probabilistic Analysis:** Confidence scores for gene exclusion based on pathway evidence, redundancy, and multi-pathway reinforcement.
+
+> **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
+> The displayed confidence values are heuristic, not calibrated clinical probabilities; more intact linked pathways do not always increase the score. Formula/code differences and the restricted analysis domain are recorded in BEWEISNOTIZ.md.
+> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F01/F02/F03.
 - **Pattern Detection:** Automatic recognition of known measurement signatures (e.g. hemolysis, lupus, sepsis, Cushing's).
 - **Diagnostic Research Queries:** From abnormal measurements via suspect pathways to candidate genes and research-only follow-up hypotheses.
 
@@ -139,11 +146,30 @@ system-medicine/
 This tool integrates exclusively **public, open-access** biological databases:
 
 - [Reactome](https://reactome.org/) -- Pathway data (CC BY 4.0)
+
+> **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
+> The official Reactome license page accessed on 2026-09-27 distinguishes CC0 data from CC BY 4.0 illustrations and separately licensed software. This clarification does not retrospectively determine the license of the historical download.
+> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08.
 - [Gene Ontology](http://geneontology.org/) -- Biological process annotations (CC BY 4.0)
 - [UniProt](https://www.uniprot.org/) -- Protein data (CC BY 4.0)
 - [HGNC](https://www.genenames.org/) -- Gene nomenclature (CC0)
 - [Uberon](http://uberon.github.io/) -- Anatomy ontology (CC BY 3.0)
 - [Cell Ontology](https://obophenotype.github.io/cell-ontology/) -- Cell type ontology (CC BY 4.0)
+
+> **NACHTRAG [C 2026-11-22] — PRÄZISIERT (INV-008/F08: licence and version matrix per snapshot)**
+> The line "Reactome ... (CC BY 4.0)" above is imprecise: per the official Reactome licence page (read 2026-11-22) the **data** files and files derived from them are CC0, **illustrations/icons/art** are CC BY 4.0, **software** is Apache-2.0 (FoamTree special licence). This tool imports only the pathway and mapping text files, not illustrations.
+>
+> | Source (manifest key) | Local snapshot | Licence per current official statement | Checked |
+> |---|---|---|---|
+> | Reactome (`reactome_pathways`, `reactome_uniprot`) | downloaded 2026-03-05 (`current` release, release number not recorded) | data CC0 | reactome.org/license, 2026-11-22 |
+> | Gene Ontology (`gene_ontology`, `go_annotations`) | downloaded 2026-03-05 (`go-basic.obo`, `goa_human.gaf.gz`, release not recorded) | CC BY 4.0 (as stated above) | not re-checked 2026-11-22 |
+> | UniProt (`uniprot_human`) | downloaded 2026-03-05 | CC BY 4.0 | official licence page, 2026-10-08 (see `_results/QUELLENCHECK_UNIPROT_2026-10-08/REPORT.md`) |
+> | HGNC (`hgnc`) | downloaded 2026-03-05 | CC0 (HGNC: "all data ... Creative Commons Zero") | genenames.org licence statement via search result, 2026-11-22 |
+> | Uberon (`uberon`) | downloaded 2026-03-05 (`basic.obo`) | CC BY 3.0 | Ontobee/Bioregistry listing, 2026-11-22 (secondary registries) |
+> | Cell Ontology (`cell_ontology`) | downloaded 2026-03-05 (`cl-basic.obo`) | CC BY 4.0 | Ontobee/Bioregistry listing, 2026-11-22 (secondary registries) |
+>
+> The table states the **current** terms; it does not prove the terms at the March 2026 download date, the release numbers, or which snapshot the shipped database was built from (INV-005/INV-008 remain open). It is not an overall compliance PASS.
+> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08; `data/manifest.json`; `TODO.md` INV-005/INV-008.
 
 ## Methodology
 

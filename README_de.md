@@ -1,5 +1,8 @@
 # System-Medizin <!-- last-checked: 2026-07-27 -->
 
+> **NACHTRAGS-HINWEIS (Stand 2026-09-27):** Dieses Dokument enthält 2 Nachträge.
+> Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: PRÄZISIERT.
+
 [![DOI](https://doi.org/10.5281/zenodo.19429347.svg)](https://doi.org/10.5281/zenodo.19429347)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -30,6 +33,10 @@ System-Medizin modelliert den menschlichen Körper als ein Netzwerk **funktional
 
 - **Ausschlusslogik (Exclusion Logic):** Wird ein funktioneller Pathway in einem Szenario als intakt nachgewiesen, können für diesen Pathway essenzielle Gene unter expliziten Annahmen als niederprioritäre Kandidatengene eingestuft werden.
 - **Probabilistische Analyse:** Konfidenzwerte für den Gen-Ausschluss basierend auf Pathway-Evidenz, Redundanz und Multi-Pathway-Verstärkung.
+
+> **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
+> Die angezeigten Konfidenzwerte sind heuristisch, keine kalibrierten klinischen Wahrscheinlichkeiten; zusätzliche intakte verknüpfte Pfade erhöhen den Score nicht immer. Formel-/Codeabweichungen und der eingeschränkte Analysebereich sind in BEWEISNOTIZ.md dokumentiert.
+> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F01/F02/F03.
 - **Mustererkennung:** Automatische Identifikation bekannter Messwert-Signaturen (z. B. Hämolyse, Lupus, Sepsis, Cushing).
 - **Diagnostische Forschungsabfragen:** Von auffälligen Messwerten über verdächtige Pathways zu Kandidatengenen und hypothesengeleiteten Folgefragen.
 
@@ -96,11 +103,30 @@ graph TD
 Dieses Tool integriert ausschließlich **öffentliche, frei zugängliche** biologische Datenbanken:
 
 - [Reactome](https://reactome.org/) -- Pathway-Daten (CC BY 4.0)
+
+> **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
+> Die am 2026-09-27 gelesene offizielle Reactome-Lizenzseite trennt CC0-Daten von CC-BY-4.0-Illustrationen und separat lizenzierter Software. Damit wird die Lizenz des historischen Downloads nicht rückwirkend bestimmt.
+> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08.
 - [Gene Ontology](http://geneontology.org/) -- Biologische Prozess-Annotationen (CC BY 4.0)
 - [UniProt](https://www.uniprot.org/) -- Protein-Daten (CC BY 4.0)
 - [HGNC](https://www.genenames.org/) -- Gen-Nomenklatur (CC0)
 - [Uberon](http://uberon.github.io/) -- Anatomie-Ontologie (CC BY 3.0)
 - [Cell Ontology](https://obophenotype.github.io/cell-ontology/) -- Zelltyp-Ontologie (CC BY 4.0)
+
+> **NACHTRAG [C 2026-11-22] — PRÄZISIERT (INV-008/F08: Lizenz- und Versionsmatrix je Snapshot)**
+> Die Zeile „Reactome ... (CC BY 4.0)“ oben ist ungenau: Nach der am 2026-11-22 gelesenen offiziellen Reactome-Lizenzseite sind die **Daten** und davon abgeleitete Dateien CC0, **Illustrationen/Icons/Grafiken** CC BY 4.0 und **Software** Apache-2.0 (FoamTree mit Sonderlizenz). Dieses Werkzeug importiert nur die Pfad- und Mapping-Textdateien, keine Illustrationen.
+>
+> | Quelle (Manifest-Schlüssel) | Lokaler Snapshot | Lizenz laut aktueller offizieller Angabe | Geprüft |
+> |---|---|---|---|
+> | Reactome (`reactome_pathways`, `reactome_uniprot`) | geladen 2026-03-05 (`current`, Release-Nummer nicht festgehalten) | Daten CC0 | reactome.org/license, 2026-11-22 |
+> | Gene Ontology (`gene_ontology`, `go_annotations`) | geladen 2026-03-05 (`go-basic.obo`, `goa_human.gaf.gz`, Release nicht festgehalten) | CC BY 4.0 (wie oben angegeben) | am 2026-11-22 nicht erneut geprüft |
+> | UniProt (`uniprot_human`) | geladen 2026-03-05 | CC BY 4.0 | offizielle Lizenzseite, 2026-10-08 (siehe `_results/QUELLENCHECK_UNIPROT_2026-10-08/REPORT.md`) |
+> | HGNC (`hgnc`) | geladen 2026-03-05 | CC0 (HGNC: „all data ... Creative Commons Zero“) | Lizenzaussage von genenames.org laut Suchtreffer, 2026-11-22 |
+> | Uberon (`uberon`) | geladen 2026-03-05 (`basic.obo`) | CC BY 3.0 | Ontobee-/Bioregistry-Eintrag, 2026-11-22 (Sekundärregister) |
+> | Cell Ontology (`cell_ontology`) | geladen 2026-03-05 (`cl-basic.obo`) | CC BY 4.0 | Ontobee-/Bioregistry-Eintrag, 2026-11-22 (Sekundärregister) |
+>
+> Die Tabelle nennt die **aktuellen** Bedingungen; sie belegt weder die Bedingungen zum Download-Zeitpunkt im März 2026 noch die Release-Nummern noch, aus welchem Stand die ausgelieferte Datenbank gebaut wurde (INV-005/INV-008 bleiben offen). Sie ist kein Gesamt-Compliance-PASS.
+> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08; `data/manifest.json`; `TODO.md` INV-005/INV-008.
 
 ## Lizenz & Rechtlicher Hinweis
 
