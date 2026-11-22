@@ -179,6 +179,18 @@ class ProbabilisticExclusionEngine(ExclusionEngine):
     - Redundanz: Gene mit hoher Redundanz sind weniger verdaechtig
     - Multi-Pfad-Evidenz: Gene in mehreren intakten Pfaden haben staerkere Ausschluss-Evidenz
     - Essentialitaet: Nicht-essentielle Gene in einem Pfad koennten trotz Defekt kompensiert werden
+
+    Semantik (Inventur WS-N044, INV-002/F02, Stand 2026-11-22):
+    - Die Werte sind unkalibrierte Engine-Gewichte (Heuristik), KEINE Wahrscheinlichkeiten und
+      keine klinisch validierten Sicherheitsangaben; die Gruppenschwellen sind nicht kalibriert.
+    - Eingaben: Pfadstatus (intakt/gestoert/unbekannt) und Redundanzgrad; Werte liegen in [0, 1].
+      exclusion_confidence = Produkt der Pfadkonfidenzen * Multi-Pfad-Bonus;
+      suspicion_score = (1 - exclusion_confidence) * Redundanzmodifikator.
+    - NICHT monoton in der Zahl intakter Pfade: das Produkt sinkt mit jedem weiteren Pfad
+      (0.95**n), der Bonus ist ab n_intact = 3 gedeckelt. Fuer Gene, deren Pfade alle intakt
+      sind, steigt exclusion_confidence bis n = 3 und faellt danach wieder.
+    - Bonus bei n_intact = 0: 0.5 (Code). Das Paper (v2) gibt min(1, 0.7 + 0.1*n) auch fuer
+      n = 0 an (= 0.7); diese Abweichung ist OFFEN (INV-001/F01, siehe TODO.md).
     """
     
     def __init__(self, conn: sqlite3.Connection):
@@ -256,6 +268,7 @@ class ProbabilisticExclusionEngine(ExclusionEngine):
             # Mehr intakte Pfade = staerkere Evidenz
             n_pathways = len(gene_pathways)
             n_intact = sum(1 for pc in pathway_confidences if pc["status"] == "intakt")
+            # INV-001/F01: n_intact == 0 -> 0.5 (Code); Paper-Formel ergaebe 0.7. Offene Entscheidung.
             multi_pathway_bonus = min(1.0, 0.7 + 0.1 * n_intact) if n_intact > 0 else 0.5
             
             # === Gesamt-Score ===

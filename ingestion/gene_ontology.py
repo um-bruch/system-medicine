@@ -6,6 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ingestion import parse_obo
 from database import insert_data_source
 
+# Provenienz (INV-005): wird vom IngestionManager im Manifest mitgeschrieben.
+PARSER_VERSION = "go_annotations/2 (2026-11-22: GAF-Zeilen mit Qualifier NOT werden uebersprungen)"
+
 
 def import_go_terms(conn, filepath: str) -> int:
     """Importiert GO:BP Terme als ergaenzende Pfade.
@@ -50,9 +53,21 @@ def import_go_annotations(conn, filepath: str) -> int:
     Spalte 8: Aspect (P=biological_process)
     
     Performance: Lookup-Dicts statt pro-Zeile SQL-Queries.
+
+    INV-004/F04 (2026-11-22): Zeilen mit Qualifier NOT (Spalte 4, z. B. 'NOT|involved_in')
+    behaupten, dass das Gen NICHT beteiligt ist. Sie werden NICHT als positive
+    'annotiert'-Kante importiert, sondern gezaehlt (import_go_annotations.last_stats).
+    Grenze: Evidenzcode (Spalte 7), With/From, Referenz und Annotation-Extension werden
+    nicht gespeichert (das Schema hat dafuer keine Spalten); Aspekte F/C werden gefiltert;
+    is_essential bleibt 0 (GO belegt Beteiligung, nicht Essentialitaet). Diese Aenderung
+    wirkt nur auf kuenftige Importe; die vorhandene Datenbank wird nicht veraendert.
     """
     count = 0
     
+    stats = {"imported": 0, "skipped_not": 0, "skipped_aspect": 0}
+    import_go_annotations.last_stats = stats
+    import_go_annotations.parser_version = PARSER_VERSION
+
     # Lookup-Dicts im Speicher aufbauen
     gene_lookup = {}  # symbol -> gene_db_id
     for row in conn.execute("SELECT id, symbol FROM genes_proteins").fetchall():
@@ -74,12 +89,18 @@ def import_go_annotations(conn, filepath: str) -> int:
             if len(parts) < 9:
                 continue
             
+            qualifier = parts[3] if len(parts) > 3 else ""
+            if "NOT" in [q.strip().upper() for q in qualifier.split("|")]:
+                stats["skipped_not"] += 1  # negierte Annotation: Gen ist NICHT beteiligt
+                continue
+
             symbol = parts[2]
             go_id = parts[4]
             aspect = parts[8]
             
             # Nur biological_process
             if aspect != "P":
+                stats["skipped_aspect"] += 1
                 continue
             
             gene_id = gene_lookup.get(symbol)
@@ -97,6 +118,7 @@ def import_go_annotations(conn, filepath: str) -> int:
             # Ausschlusslogik (ExclusionEngine) filtert nach is_essential=1,
             # daher werden reine GO-Annotationen dort nicht beruecksichtigt.
             batch.append((gene_id, pathway_id, "annotiert"))
+            stats["imported"] += 1
             count += 1
             
             if len(batch) >= 5000:

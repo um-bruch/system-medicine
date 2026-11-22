@@ -22,7 +22,15 @@ from database import (
 
 
 def seed_haemolyse(conn):
-    """Fuellt die DB mit dem Haemolyse-Szenario."""
+    """Fuellt die DB mit dem Haemolyse-Szenario.
+
+    INV-003/F03 (2026-11-22): Dies ist ein Demo-Szenario. Setzt man danach NUR den Pfad
+    "Fruehe B-Zell-Differenzierung" auf intakt, werden BLNK, CD19 und PAX5 ausgeschlossen,
+    3 von 10 essentiellen Genen = 30 % Kandidatenreduktion. Diese 30 % gelten allein fuer
+    diesen von Hand gesetzten Demozustand; sie sind KEIN Ergebnis der Seed-Daten, KEINE
+    Erfolgsrate und KEIN Baselineerfolg fuer die Hypothese H1 (die einen kuratierten
+    Benchmark verlangt). Anfangsstatus aller Pfade nach dem Seed: unbekannt.
+    """
     
     # === Funktionspfade ===
     p_membran = insert_pathway(conn, "Erythrozyten-Membranintegritaet",

@@ -116,7 +116,10 @@ class IngestionManager:
         if not filepath:
             raise FileNotFoundError(f"Cache-Datei fuer '{name}' nicht gefunden")
         count = self._importers[name](conn, filepath)
-        self.manifest.mark_imported(name, count)
+        self.manifest.mark_imported(
+            name, count,
+            parser_version=getattr(self._importers[name], "parser_version", None),
+        )
         return count
     
     def import_all(self, conn) -> dict:
