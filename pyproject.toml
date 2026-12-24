@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-    {name = "Lukas Geiger", email = "lukas@um-bruch.org"}
+    {name = "Lukas Geiger", email = "hallo@um-bruch.org"}
 ]
 keywords = [
     "system-medicine",
