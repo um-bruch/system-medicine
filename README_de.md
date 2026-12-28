@@ -35,8 +35,8 @@ System-Medizin modelliert den menschlichen Körper als ein Netzwerk **funktional
 - **Probabilistische Analyse:** Konfidenzwerte für den Gen-Ausschluss basierend auf Pathway-Evidenz, Redundanz und Multi-Pathway-Verstärkung.
 
 > **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
-> Die angezeigten Konfidenzwerte sind heuristisch, keine kalibrierten klinischen Wahrscheinlichkeiten; zusätzliche intakte verknüpfte Pfade erhöhen den Score nicht immer. Formel-/Codeabweichungen und der eingeschränkte Analysebereich sind in BEWEISNOTIZ.md dokumentiert.
-> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F01/F02/F03.
+> Die angezeigten Konfidenzwerte sind heuristisch, keine kalibrierten klinischen Wahrscheinlichkeiten; zusätzliche intakte verknüpfte Pfade erhöhen den Score nicht immer. Formel-/Codeabweichungen und der eingeschränkte Analysebereich sind in einer internen Arbeitsnotiz dokumentiert, die nicht Teil dieses Repositorys ist.
+> **Beleg:** interne Arbeitsnotiz §F01/F02/F03 (nicht Teil dieses Repositorys).
 - **Mustererkennung:** Automatische Identifikation bekannter Messwert-Signaturen (z. B. Hämolyse, Lupus, Sepsis, Cushing).
 - **Diagnostische Forschungsabfragen:** Von auffälligen Messwerten über verdächtige Pathways zu Kandidatengenen und hypothesengeleiteten Folgefragen.
 
@@ -106,7 +106,7 @@ Dieses Tool integriert ausschließlich **öffentliche, frei zugängliche** biolo
 
 > **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
 > Die am 2026-09-27 gelesene offizielle Reactome-Lizenzseite trennt CC0-Daten von CC-BY-4.0-Illustrationen und separat lizenzierter Software. Damit wird die Lizenz des historischen Downloads nicht rückwirkend bestimmt.
-> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08.
+> **Beleg:** interne Arbeitsnotiz §F08 (nicht Teil dieses Repositorys).
 - [Gene Ontology](http://geneontology.org/) -- Biologische Prozess-Annotationen (CC BY 4.0)
 - [UniProt](https://www.uniprot.org/) -- Protein-Daten (CC BY 4.0)
 - [HGNC](https://www.genenames.org/) -- Gen-Nomenklatur (CC0)
@@ -120,13 +120,13 @@ Dieses Tool integriert ausschließlich **öffentliche, frei zugängliche** biolo
 > |---|---|---|---|
 > | Reactome (`reactome_pathways`, `reactome_uniprot`) | geladen 2026-03-05 (`current`, Release-Nummer nicht festgehalten) | Daten CC0 | reactome.org/license, 2026-11-22 |
 > | Gene Ontology (`gene_ontology`, `go_annotations`) | geladen 2026-03-05 (`go-basic.obo`, `goa_human.gaf.gz`, Release nicht festgehalten) | CC BY 4.0 (wie oben angegeben) | am 2026-11-22 nicht erneut geprüft |
-> | UniProt (`uniprot_human`) | geladen 2026-03-05 | CC BY 4.0 | offizielle Lizenzseite, 2026-10-08 (siehe `_results/QUELLENCHECK_UNIPROT_2026-10-08/REPORT.md`) |
+> | UniProt (`uniprot_human`) | geladen 2026-03-05 | CC BY 4.0 | offizielle Lizenzseite, 2026-10-08 (interner Quellencheck, nicht Teil dieses Repositorys) |
 > | HGNC (`hgnc`) | geladen 2026-03-05 | CC0 (HGNC: „all data ... Creative Commons Zero“) | Lizenzaussage von genenames.org laut Suchtreffer, 2026-11-22 |
 > | Uberon (`uberon`) | geladen 2026-03-05 (`basic.obo`) | CC BY 3.0 | Ontobee-/Bioregistry-Eintrag, 2026-11-22 (Sekundärregister) |
 > | Cell Ontology (`cell_ontology`) | geladen 2026-03-05 (`cl-basic.obo`) | CC BY 4.0 | Ontobee-/Bioregistry-Eintrag, 2026-11-22 (Sekundärregister) |
 >
 > Die Tabelle nennt die **aktuellen** Bedingungen; sie belegt weder die Bedingungen zum Download-Zeitpunkt im März 2026 noch die Release-Nummern noch, aus welchem Stand die ausgelieferte Datenbank gebaut wurde (INV-005/INV-008 bleiben offen). Sie ist kein Gesamt-Compliance-PASS.
-> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08; `data/manifest.json`; `TODO.md` INV-005/INV-008.
+> **Beleg:** interne Arbeitsnotizen §F08 und INV-005/INV-008 (nicht Teil dieses Repositorys). `data/manifest.json` entsteht lokal beim Datenimport und wird nicht mitgeliefert.
 
 ## Lizenz & Rechtlicher Hinweis
 

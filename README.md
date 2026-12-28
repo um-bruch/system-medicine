@@ -38,8 +38,8 @@ System-Medizin models the human body as a network of **functional pathways** (bi
 - **Probabilistic Analysis:** Confidence scores for gene exclusion based on pathway evidence, redundancy, and multi-pathway reinforcement.
 
 > **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
-> The displayed confidence values are heuristic, not calibrated clinical probabilities; more intact linked pathways do not always increase the score. Formula/code differences and the restricted analysis domain are recorded in BEWEISNOTIZ.md.
-> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F01/F02/F03.
+> The displayed confidence values are heuristic, not calibrated clinical probabilities; more intact linked pathways do not always increase the score. Formula/code differences and the restricted analysis domain are recorded in an internal working note that is not part of this repository.
+> **Evidence:** internal working note §F01/F02/F03 (not part of this repository).
 - **Pattern Detection:** Automatic recognition of known measurement signatures (e.g. hemolysis, lupus, sepsis, Cushing's).
 - **Diagnostic Research Queries:** From abnormal measurements via suspect pathways to candidate genes and research-only follow-up hypotheses.
 
@@ -149,7 +149,7 @@ This tool integrates exclusively **public, open-access** biological databases:
 
 > **NACHTRAG [P 2026-09-27] — PRÄZISIERT**
 > The official Reactome license page accessed on 2026-09-27 distinguishes CC0 data from CC BY 4.0 illustrations and separately licensed software. This clarification does not retrospectively determine the license of the historical download.
-> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08.
+> **Evidence:** internal working note §F08 (not part of this repository).
 - [Gene Ontology](http://geneontology.org/) -- Biological process annotations (CC BY 4.0)
 - [UniProt](https://www.uniprot.org/) -- Protein data (CC BY 4.0)
 - [HGNC](https://www.genenames.org/) -- Gene nomenclature (CC0)
@@ -163,13 +163,13 @@ This tool integrates exclusively **public, open-access** biological databases:
 > |---|---|---|---|
 > | Reactome (`reactome_pathways`, `reactome_uniprot`) | downloaded 2026-03-05 (`current` release, release number not recorded) | data CC0 | reactome.org/license, 2026-11-22 |
 > | Gene Ontology (`gene_ontology`, `go_annotations`) | downloaded 2026-03-05 (`go-basic.obo`, `goa_human.gaf.gz`, release not recorded) | CC BY 4.0 (as stated above) | not re-checked 2026-11-22 |
-> | UniProt (`uniprot_human`) | downloaded 2026-03-05 | CC BY 4.0 | official licence page, 2026-10-08 (see `_results/QUELLENCHECK_UNIPROT_2026-10-08/REPORT.md`) |
+> | UniProt (`uniprot_human`) | downloaded 2026-03-05 | CC BY 4.0 | official licence page, 2026-10-08 (internal source check, not part of this repository) |
 > | HGNC (`hgnc`) | downloaded 2026-03-05 | CC0 (HGNC: "all data ... Creative Commons Zero") | genenames.org licence statement via search result, 2026-11-22 |
 > | Uberon (`uberon`) | downloaded 2026-03-05 (`basic.obo`) | CC BY 3.0 | Ontobee/Bioregistry listing, 2026-11-22 (secondary registries) |
 > | Cell Ontology (`cell_ontology`) | downloaded 2026-03-05 (`cl-basic.obo`) | CC BY 4.0 | Ontobee/Bioregistry listing, 2026-11-22 (secondary registries) |
 >
 > The table states the **current** terms; it does not prove the terms at the March 2026 download date, the release numbers, or which snapshot the shipped database was built from (INV-005/INV-008 remain open). It is not an overall compliance PASS.
-> **Beleg:** [BEWEISNOTIZ.md](BEWEISNOTIZ.md) §F08; `data/manifest.json`; `TODO.md` INV-005/INV-008.
+> **Evidence:** internal working notes §F08 and INV-005/INV-008 (not part of this repository). `data/manifest.json` is created locally by the ingestion and is not shipped.
 
 ## Methodology
 
